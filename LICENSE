@@ -1,0 +1,42 @@
+FZU Qishan Campus 3D Model (V8.1) — Multi-License Summary
+Copyright (c) 2026 bikini-patrick
+
+This repository is open-sourced under a layered license structure to respect
+Blender's GPL compatibility and third-party open data / asset terms:
+
+1. Standalone Web, Preview, Build & Verification Code — MIT License
+   - Applies to: `site/*.js`, `site/*.css`, `site/*.html`, `work/template/`,
+     `src/*.js`, `src/viewer.html`, `src/preview.py`, `src/package_site.py`,
+     `src/pack_preview.py`, `src/build_flight.py`, `src/build_map.py`,
+     `src/network.py`, `src/navigation.py`, `src/osm.py`, `src/compare.py`,
+     `src/verify_routes.py`, `tools/`, `qa.cjs`, `verify.cjs`, `*.cmd`, and
+     other standalone scripts that do not import Blender's `bpy` API.
+   - Full text: `licenses/MIT.txt`
+
+2. Blender Python (`bpy`) Modeling & Export Scripts — GNU GPL v3.0 or later
+   - Applies to: Python scripts under `src/` and `work/` that import `bpy` or
+     run inside Blender (`src/build.py`, `src/export_preview.py`,
+     `src/render.py`, `work/model.py`, `work/reopen.py`, and modeling modules).
+   - Full text: `licenses/GPL-3.0-or-later.txt`
+
+3. Original 3D Models, Renders, Panoramas, Video & Audio — CC BY 4.0
+   - Applies to: Original modeling outputs, `output/Qishan-V8.1.blend`,
+     exported meshes, renders (`output/Proof-*.jpg`, `output/View_*.jpg`,
+     `output/Roads-81.*`), panoramas (`site/assets/pano/`), stills, video
+     (`site/assets/qishan.mp4`), and synthesized soundtrack
+     (`site/assets/theme.mp3`), excluding third-party materials listed below.
+   - Summary & reference: `licenses/CC-BY-4.0.txt`
+   - Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+4. Third-Party Data & Assets (Retain Original Licenses)
+   - OpenStreetMap data (`data/fzu.osm` and map derivatives):
+     © OpenStreetMap contributors, Open Database License (ODbL 1.0)
+     https://opendatacommons.org/licenses/odbl/1-0/
+   - Poly Haven environment & texture assets (`licenses/environment.json`):
+     CC0 1.0 Universal (Public Domain Dedication)
+     https://polyhaven.com/license
+   - Font outlines (`licenses/fonts/`):
+     LXGW WenKai & Noto Sans SC — SIL Open Font License 1.1
+     (`licenses/fonts/lxgw-OFL.txt`, `licenses/fonts/notofonts-OFL.txt`)
+
+See `NOTICE.md` for full attribution and third-party notices.
