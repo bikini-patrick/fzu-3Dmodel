@@ -1,0 +1,12 @@
+{
+  "name": "fzu-qishan-v81",
+  "version": "8.1.0",
+  "private": true,
+  "scripts": {
+    "check:web": "python -B work/final_qa.py",
+    "preview": "python -B src/preview.py"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

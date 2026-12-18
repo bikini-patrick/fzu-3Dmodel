@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>旗山漫游 · 福州大学 04</title>
+<style>
+:root{color-scheme:dark;--ink:#122520;--paper:#fcfaf4;--glass:rgba(16,30,31,.73);--edge:#ffffff32;--gold:#ebd2a4}
+*{box-sizing:border-box}body{background:#152f33;color:var(--paper);margin:0;overflow:hidden;font:14px/1.5 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;user-select:none}
+button{color:inherit;font:inherit;background:none;border:0;cursor:pointer;white-space:nowrap;outline-offset:3px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:hover{background:#ffffff20}button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600}
+svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+#scene,.shade,#load{position:fixed;inset:0;width:100%;height:100%}#scene{cursor:grab;touch-action:none}#scene:active{cursor:grabbing}
+.shade{pointer-events:none;background:linear-gradient(180deg,#0b171c80,transparent 19%,transparent 70%,#0a181e80 100%)}
+[hidden]{display:none!important}.glass{backdrop-filter:blur(16px);background:var(--glass);border:1px solid var(--edge);box-shadow:0 4px 22px #14272519;border-radius:24px}
+header{display:flex;align-items:center;position:absolute;top:26px;left:32px;right:32px;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}.brand{display:flex;gap:15px;align-items:center;filter:drop-shadow(0 2px 5px #03191f61)}
+.brand svg{width:44px;height:44px;color:#fff9ed;stroke-width:1.3}.brand strong{font-family:"SimSun","Songti SC",serif;font-weight:bold;letter-spacing:.16em;font-size:25px}
+.brand small{display:block;font:10px/1.5 Arial,sans-serif;letter-spacing:.225em}.tools,.modes,#places,.status{display:flex;align-items:center}
+.modes{position:absolute;left:50%;transform:translateX(-50%);padding:4px}
+.modes button{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:24px}
+.tools{gap:8px}.tools button,#peek{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.point{position:absolute;left:38px;bottom:102px;text-shadow:0 1px 9px #10262b90;pointer-events:none}
+.point span{color:#fff5dc;letter-spacing:.19em;font:600 11px/1.9 Arial,sans-serif}
+h1{margin:2px 0;font:600 33px/1.5 "SimSun","Songti SC",serif;letter-spacing:.12em}
+#places{gap:1px;padding:5px;border-radius:29px;overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 40px)}
+#places button{border-radius:24px;font-size:14px;padding:12px 20px;letter-spacing:.05em}
+nav{display:flex;align-items:center;position:fixed;bottom:36px;left:50%;transform:translateX(-50%);flex-direction:column;gap:11px}
+#hint{font-size:12px;text-shadow:0 1px 5px #000,0 0 16px #000;white-space:nowrap;letter-spacing:.05em;pointer-events:none}
+#clock{position:absolute;right:30px;top:94px;padding:16px 19px;width:265px;border-radius:18px}
+#clock label{display:flex;justify-content:space-between;align-items:center}output{font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}
+#clock input{width:100%;margin:14px 0 6px;accent-color:var(--gold);cursor:pointer}
+#clock small{color:#e2e6e2;font-size:11px}.credit{position:absolute;bottom:7px;left:10px;font:10px sans-serif;color:#ffffffe3;text-decoration:none;text-shadow:0 1px 4px #102529}
+#load{z-index:5;display:grid;place-content:center;gap:15px;background:#102527;text-align:center;letter-spacing:.17em}
+#load b{font:30px "SimSun",serif}
+#compass{position:absolute;right:38px;bottom:104px;display:grid;place-items:center;width:64px;height:64px;border-radius:50%}
+#compass svg{width:53px;height:53px}#compass text{fill:white;stroke:none;font:600 10px Arial}
+#peek{position:fixed;top:22px;right:22px;opacity:.25}#peek:hover{opacity:1}
+body.clean #interface,body.clean .shade{display:none}
+dialog{border:1px solid #ffffff3a;color:white;background:#162928f7;border-radius:20px;padding:24px 28px;max-width:min(90vw,430px);font-size:14px;line-height:1.8}
+dialog::backdrop{background:#07161a66}dialog h2{font-size:19px;margin:0 0 12px}dialog p{margin:9px 0}dialog button{float:right;padding:3px 11px;border-radius:14px}dialog small{color:#cfd8d3}dialog a{color:var(--gold)}
+#stick{touch-action:none;display:none;position:absolute;bottom:113px;left:23px;border-radius:60px;background:#081b2359;border:1px solid #fffc;width:110px;height:110px;place-items:center}
+#stick span{background:#fff9ebcc;width:42px;height:42px;border-radius:40px;pointer-events:none}
+#toast{position:absolute;left:50%;top:105px;transform:translateX(-50%);padding:8px 20px;font-size:13px;max-width:85vw;text-align:center;pointer-events:none}
+@media(pointer:coarse){body.move #stick{display:grid}body.move .point{display:none}}
+@media(max-width:1140px){.point{bottom:132px;left:23px}#compass{bottom:136px;right:20px}.brand strong{font-size:20px}.brand small{font-size:8px}.brand svg{width:36px}.modes button{padding:9px 13px}header{left:20px;right:20px}.tools{gap:5px}#places button{padding:10px 15px}}
+@media(max-width:890px){.modes{top:56px}.modes button{font-size:13px;padding:6px 14px}.tools button{width:37px;height:37px}.tools #full{display:none}#places{width:max-content;max-width:94vw}header{top:13px;left:14px;right:14px}.brand{gap:8px}.brand strong{font-size:18px}.brand small{font-size:7px}.brand svg{width:29px}nav{bottom:28px;gap:9px}#places button{padding:10px 13px;font-size:13px}h1{font-size:25px}#clock{top:117px;right:10px;padding:10px 14px;width:211px}#toast{top:120px}#hint{font-size:11px}#compass{height:48px;width:48px}#compass svg{width:38px;height:38px}.credit{font-size:9px}}
+@media(max-height:540px){.point,.brand small,#compass,#hint{display:none}#stick{bottom:82px}#clock{top:78px}nav{bottom:18px}.modes{top:1px}.tools #help{display:none}.brand strong{font-size:16px}.brand svg{display:none}.tools button{width:30px;height:30px}}
+
+.tray{display:flex;align-items:center;max-width:94vw;width:max-content;padding:3px 7px 3px 13px;border-radius:35px}
+#directory{display:flex;align-items:center;gap:9px;padding:8px 16px 8px 7px;font-weight:500;border-right:1px solid #ffffff45}
+#directory svg{color:var(--gold)}#prev,#next{padding:7px;display:grid;place-items:center;border-radius:30px}
+#places{width:max-content;max-width:min(calc(94vw - 208px),1100px);padding:3px;scrollbar-width:none}
+#places button{flex-shrink:0;padding:10px 16px}
+#atlas{width:665px;max-width:92vw;max-height:79vh;overscroll-behavior:contain;padding:26px 30px}
+#atlas h2{font:600 24px SimSun,serif;margin-bottom:18px;letter-spacing:.12em}
+#atlasList h3{margin:16px 0 5px;font-size:12px;color:var(--gold);font-weight:500;letter-spacing:.14em}
+#atlasList section{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}
+#atlasList button{float:none;padding:10px 9px;border:1px solid #ffffff24;border-radius:9px;min-width:0;font-size:14px;text-align:left}
+#atlasList button span{display:inline-block;width:26px;color:inherit;opacity:.72;font:11px Arial}
+#atlas small{display:block;margin-top:21px;color:#c6d6d6}
+@media (max-width:690px){#atlas{padding:19px 16px}#atlasList section{grid-template-columns:repeat(2,1fr)}#atlasList button{font-size:12px;padding:9px 4px}#atlasList button span{width:21px}#directory{font-size:0;gap:0;padding:7px}#prev,#next{padding:4px}#places{max-width:calc(94vw - 115px)}#places button{font-size:13px;padding:9px 13px}.tray{padding-left:7px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="福州大学旗山校区三维漫游"></canvas><div class="shade"></div>
+<div id="interface">
+<header><div class="brand"><svg viewBox="0 0 48 48"><path d="M4 31V17l13-7 7 4 7-4 13 7v14M4 36l13-7 7 4 7-4 13 7M4 41l13-7 7 4 7-4 13 7M17 10v19m14-19v19m-7-15v19M9 19v10m4-12v10m22-10v10m4-8v10"/></svg><div><strong>旗山漫游</strong><small>FUZHOU UNIVERSITY</small></div></div>
+<div class="modes glass" aria-label="查看方式">
+<button id="pano" aria-pressed="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M7 4a15 15 0 0 0 0 16m10-16a15 15 0 0 1 0 16M12 2v20"/></svg>全景</button>
+<button id="walk" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 2-4 5-1 4 5h3M13 8l-2 7 4 2 2 5M4 21l4-2 3-4"/></svg>步行</button>
+<button id="fly" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 11 22 3l-8 19-3-8-9-3Zm9 3L22 3"/></svg>飞行</button>
+</div><div class="tools">
+<button class="glass" title="操作指南" aria-label="操作指南" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.1"/></svg></button>
+<button class="glass" aria-label="隐藏界面" title="隐藏界面 H" id="hide"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+<button class="glass" title="切换全屏" aria-label="切换全屏" id="full"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div></header>
+<div class="point"><span id="kicker"></span><h1 id="title"></h1></div>
+<div class="glass" id="compass" title="北向"><svg viewBox="-30 -30 60 60"><g id="north"><text y="-16" text-anchor="middle">N</text><path fill="#F1C685" stroke="none" d="M0-13 4 2H-4Z"/><path fill="#ffffff98" stroke="none" d="M0 16 4 2H-4Z"/></g></svg></div>
+<div id="clock" class="glass" hidden><label for="time">春秋分 · 真太阳时 <output id="hour">09:30</output></label><input id="time" type="range" min="7" max="17" value="9.5" step="0.0833333333333"><small>移动滑块观察铜针投影，示意读数</small></div>
+<div id="stick" aria-label="移动摇杆"><span></span></div>
+<nav><span id="hint"></span><div class="tray glass">
+<button id="directory" title="地点目录" aria-label="地点目录"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><rect x="14" y="14" width="6.5" height="6.5" rx="1"/></svg>地点目录</button>
+<button id="prev" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<div id="places"></div><button id="next" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></nav>
+<div id="toast" class="glass" role="status" hidden></div>
+<a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+<button class="glass" id="peek" title="显示界面" aria-label="显示界面" hidden>显示</button>
+<dialog id="atlas"><button id="back">关闭</button><h2>地点目录</h2><div id="atlasList"></div><small>点击地点跳转，保留当前查看方式。</small></dialog>
+<dialog id="guide"><button id="close">关闭</button><h2>探索旗山校区</h2>
+<p>选择底部地点或按 1–9 定位。用左右两侧箭头切换站点，点击地点目录可查看全校。拖动画面环顾，滚轮改变视角，R 回到当前地点。H 可隐藏工具栏。</p>
+<p><b>全景</b>　环顾云端 Blender 渲染的各处外景。位置固定，按 W 即可切换到实时步行。</p>
+<p><b>步行</b>　用 W A S D 或方向键走动，按住 Shift 快走。手机用左侧摇杆移动。日晷站可拖动时间滑块观察晷影。</p>
+<p><b>飞行</b>　W S 前后，A D 左右，E 上升，Q 下降，按住 Shift 加速。切回步行将落在脚下可通行处。</p>
+<small>参考校园总图和公开照片复原，局部建筑及景观为示意。部分学院、餐厅立面按同组建筑推定。65 号楼呈现主体封顶阶段。材质与天空来自 <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a>。</small></dialog>
+<div id="load"><b>福州大学 · 旗山校区</b><span id="loading">正在展开全景…</span></div>
+<script>'use strict';
+
+async function fetchPack(url,total,layout){
+ const notify=text=>{if(url==='flight.bin')parent.postMessage({type:'progress',text},location.origin);else document.querySelector('#loading').textContent=text};
+ const bytes=new Uint8Array(total);
+ const r=await fetch(url);
+ if(!r.ok)throw Error('载入失败，请刷新后重试');
+ const reader=r.body.getReader();let i=0,prev=-1;
+ while(true){
+  const {done,value}=await reader.read();if(done)break;
+  bytes.set(value,i);i+=value.length;
+  const pct=Math.floor(i/total*100);
+  if(pct!==prev){notify('正在载入三维校园 · '+pct+'%');prev=pct}
+ }
+ if(i!==total)throw Error('模型不完整，请刷新页面');
+ notify('正在展开校园场景…');
+ const data={};
+ for(const [name,start,end] of layout)data[name]=bytes.subarray(start,end);
+ return data;
+}
+
+async function grab(id){
+ if(id==='terrain')return fetchPack('terrain.bin',35470691,[["woods.png",0,1040471],["sky.jpg",1040471,1313551],["world.gz",1313551,25752710],["chunks.gz",25752710,26031369],["wall.jpg",26031369,26563337],["grass.jpg",26563337,27229992],["pave.jpg",27229992,28408339],["road.jpg",28408339,29140046],["paveN.jpg",29140046,29878792],["wallN.jpg",29878792,30872142],["roadN.jpg",30872142,32112264],["grassN.jpg",32112264,33017220],["walk.bin.gz",33017220,35470691]]);
+ if(!/^[a-z0-9]+$/i.test(id))throw Error('未知地点');
+ const res=await fetch('pano/'+id+'.jpg');
+ if(!res.ok)throw Error('请重试');
+ return new Uint8Array(await res.arrayBuffer())
+}
+const DATA={"stops": [{"title": "图书馆", "id": "Library", "loc": [271.43404000000004, 140.58644, 1.94], "az": -2.8522737254563486, "alt": 0.19883712882599167, "fov": 77, "pano": "Library"}, {"title": "日晷", "id": "Sundial", "loc": [290.39776, 139.9712, 2.51], "az": -2.8522737254563486, "alt": -0.09636708572204507, "fov": 86, "pano": "Sundial"}, {"title": "晋江楼", "id": "Jinjiang", "loc": [566.5, 277.45, 1.91], "az": 1.8733827075162222, "alt": 0.3128317511159329, "fov": 96, "pano": "Jinjiang"}, {"title": "东门", "id": "Gate", "loc": [647.2797999999999, 244.952672, 1.92], "az": -2.904400374501994, "alt": 0.040357868154676346, "fov": 88, "pano": "Gate"}, {"title": "嘉锡大道", "id": "Avenue", "loc": [387.65047, 177.78914, 1.94], "az": -2.8424701179770526, "alt": 0.06565386995323355, "fov": 74, "pano": "Avenue"}, {"title": "思勤湖", "id": "Lake", "loc": [316.26943, 158.21044399999997, 3.66], "az": -2.7526050729651867, "alt": 0.07356524065888645, "fov": 79, "pano": "Lake"}, {"title": "64 号楼", "id": "Residence64", "loc": [-484.4355328534714, -680.2179650571595, 1.84], "az": -2.9934849901195464, "alt": 0.36431373200953804, "fov": 95, "pano": "Residence64"}, {"title": "紫金学院", "id": "Zijin", "loc": [193.24, 602.16, 1.87], "az": 2.1263585868920183, "alt": 0.2055111481176023, "fov": 87, "pano": "Zijin"}, {"title": "化学学院", "id": "Chemistry", "loc": [-136.79, 240.42, 1.88], "az": -2.856852051897392, "alt": 0.14273327842017627, "fov": 80, "pano": "Chemistry"}, {"title": "计算机学院", "id": "Computing", "loc": [537.6089166022447, 416.1765283984198, 1.81], "az": 2.028712194537773, "alt": 0.3950592477561702, "fov": 91, "pano": "Computing"}, {"title": "邵武楼", "id": "Shaowu", "loc": [-126.08144, 312.31316, 1.88], "az": 2.967263972722433, "alt": 0.5163496972681642, "fov": 101, "pano": "Shaowu"}, {"title": "公共教学楼", "id": "Teaching", "loc": [46.28636474672522, 177.20004145248183, 1.89], "az": 2.4439913514695366, "alt": 0.12862457262544155, "fov": 93, "pano": "Teaching"}, {"title": "紫荆园与玫瑰园", "id": "Dining", "loc": [-351.5, -624.6, 1.79], "az": 1.5624072618528966, "alt": 0.12368981606941938, "fov": 108, "pano": "Dining"}, {"title": "丁香园与京元", "id": "NorthDining", "loc": [-351, -82, 1.88], "az": -1.4903253155294358, "alt": 0.07413885569842868, "fov": 101, "pano": "NorthDining"}, {"title": "桃李园", "id": "Taoli", "loc": [46, 530, 1.94], "az": 1.6680495250464624, "alt": 0.1579179887636116, "fov": 96, "pano": "Taoli"}, {"title": "土木学院", "id": "Civil", "loc": [-82.97752210806836, 299.7861418158035, 1.85], "az": 1.829821495009566, "alt": 0.21905281364311166, "fov": 91, "pano": "Civil"}, {"title": "紫荆园南门", "id": "CanteenClose", "loc": [-392, -621.3, 1.87], "az": 1.04300074060336, "alt": 0.22028786820844526, "fov": 92, "pano": "CanteenClose"}, {"title": "电气学院", "id": "Xinchulou", "loc": [385.32493966754726, 622.8183450013343, 1.84], "az": 0.2893189281334434, "alt": 0.25436805855326605, "fov": 92, "pano": "Xinchulou"}, {"title": "机械学院", "id": "Mechanics", "loc": [278.5594970902123, 637.9887197912263, 1.84], "az": 0.6863983733584267, "alt": 0.17835845008412574, "fov": 96, "pano": "Mechanics"}]};</script>
+<script>window.addEventListener('error',e=>{document.querySelector('#load').hidden=false;document.querySelector('#loading').textContent=e.message})</script>
+<script>(()=>{
+// WebGL 2. z up, metres, linear light. All assets are local.
+const $=s=>document.querySelector(s), D=DATA, cvs=$('#scene'), gl=cvs.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+const {cos,sin,atan2,hypot,sqrt,PI,tan,abs,min,max,floor}=Math, rad=PI/180;
+const clamp=(x,a,b)=>max(a,min(x,b)), norm=v=>{let l=hypot(...v);return v.map(a=>a/l)}, dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
+function fatal(e){$('#load').hidden=false;$('#loading').textContent='打开失败 · '+(e.message||e);console.error(e)}
+if(!gl){$('#load').hidden=false;$('#loading').textContent='自由漫游需要 WebGL 2，请开启浏览器图形加速，或选择上方的高清短片。';return}
+const g=gl;
+const bytes=s=>s;
+async function unpack(id){let a=bytes(D[id]);delete D[id];const stream=new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'));return new Uint8Array(await new Response(stream).arrayBuffer())}
+function program(v,f){
+ const p=g.createProgram();
+ for(const [type,code] of [[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){
+   const s=g.createShader(type);g.shaderSource(s,'#version 300 es\nprecision highp float;\n'+code);g.compileShader(s);
+   if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));
+   g.attachShader(p,s);g.deleteShader(s);
+ }
+ g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));
+ let u={};for(let i=0;i<g.getProgramParameter(p,g.ACTIVE_UNIFORMS);i++){let n=g.getActiveUniform(p,i).name;u[n]=g.getUniformLocation(p,n)}
+ return {u,p}
+}
+const quad=`out vec2 uv;
+void main(){
+vec2 xy=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);
+gl_Position=vec4(xy,.9999999,1.);uv=xy;}`;
+const ray=`vec2 sphere(vec3 d) {
+ return vec2(.5-atan(d.y,d.x)*.159154943,.5-asin(clamp(d.z,-1.,1.))*.318309886);
+}`;
+const bg=program(quad,`in vec2 uv;uniform mat3 basis;uniform sampler2D image;out vec4 frag;
+`+ray+`
+void main(){
+ vec3 d=normalize(basis*vec3(uv,1.));vec2 t=sphere(d);
+ vec2 dx=dFdx(t),dy=dFdy(t);dx.x-=round(dx.x);dy.x-=round(dy.x);
+ vec3 rgb=textureGrad(image,t,dx,dy).rgb;
+ frag=vec4(rgb*(1.-.026*dot(uv,uv)),1.);
+}`);
+function makeTex(unit){
+ let t=g.createTexture();g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,t);
+ g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);
+ return t
+}
+const aniso=g.getExtension('EXT_texture_filter_anisotropic');
+async function imageTex(unit,data,type='jpeg',rotate=false){
+ let bmp=await createImageBitmap(new Blob([bytes(data)],{type:'image/'+type}),{premultiplyAlpha:'none',colorSpaceConversion:'none'});
+ if(bmp.width>g.getParameter(g.MAX_TEXTURE_SIZE)){
+   let w=g.getParameter(g.MAX_TEXTURE_SIZE),h=Math.round(bmp.height*w/bmp.width);
+   let small=await createImageBitmap(bmp,{resizeWidth:w,resizeHeight:h,resizeQuality:'high'});bmp.close();bmp=small;
+ }
+ let tex=makeTex(unit);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,bmp);bmp.close();
+ if(rotate)g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+ g.generateMipmap(g.TEXTURE_2D);
+ if(aniso&&!rotate)g.texParameterf(g.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,min(4,g.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+ return tex
+}
+const bind=(t,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t)};
+function background(t,az,alt,h,v){
+ const c=cos(az),s=sin(az),co=cos(alt),si=sin(alt);
+ g.disable(g.DEPTH_TEST);g.bindVertexArray(null);g.useProgram(bg.p);bind(t,0);g.uniform1i(bg.u.image,0);
+ g.uniformMatrix3fv(bg.u.basis,false,[h*s,-h*c,0,-si*c*v,-si*s*v,co*v,co*c,co*s,si]);g.drawArrays(g.TRIANGLES,0,3);
+}
+// Quantized coordinates are local to each spatial cell, not to the whole site.
+const geo=`
+layout(location=0) in vec3 p;
+layout(location=1) in vec4 data;
+uniform vec3 lo,span;
+uniform vec4 root;
+uniform vec3 scale;
+uniform mat4 vp;
+out vec3 world;
+flat out vec4 color;
+void main(){
+ vec3 m=(lo+p*span)*scale;
+ float c=cos(root.w),s=sin(root.w);
+ world=vec3(m.x*c-m.y*s,m.y*c+m.x*s,m.z)+root.xyz;
+ color=data;gl_Position=vp*vec4(world,1.);
+}`;
+const lighting=`
+uniform vec3 eye,sun;
+uniform mat4 light;
+uniform highp sampler2DShadow shadows;
+uniform float radius;
+out vec4 frag;
+float visibility(vec3 pos,vec3 n){
+ vec3 uv=(light*vec4(pos+(.00021*radius+.0015)*n,1.)).xyz*.5+.5;
+ vec2 border=abs(uv.xy-.5);
+ float edge=max(border.x,border.y);
+ if(edge>.5)return 1.;
+ float stepSize=.7/float(textureSize(shadows,0).x);
+ uv.z-=radius<21.?.0000012:.000006+.00000017*radius;
+ float a=texture(shadows,uv+vec3(-stepSize,stepSize,0.))
+       +texture(shadows,uv+vec3(stepSize,stepSize,0.))
+       +texture(shadows,uv+vec3(-stepSize,-stepSize,0.))
+       +texture(shadows,uv+vec3(stepSize,-stepSize,0.));
+ return mix(.25*a,1.,smoothstep(.395,.5,edge));
+}
+vec3 haze(vec3 c,float distance){
+ return mix(c,vec3(.714,.798,.864),1.-exp(-.00049*max(distance-29.,0.)));
+}`;
+const surface=`in vec3 world;flat in vec4 color;
+uniform bool dial; uniform sampler2D grass,concrete,road,tile,env,grassN,concreteN,roadN,tileN;
+`+lighting+ray+`
+void main(){
+ vec3 e=eye-world;float d=length(e);vec3 V=e/max(d,.00001);
+ vec3 n=normalize(cross(dFdx(world),dFdy(world)));if(dot(n,V)<0.)n=-n;
+ int k=int(.5+255.*color.a);
+ vec3 a=pow(color.rgb,vec3(2.2));
+ if(k==9){frag=vec4(mix(color.rgb,vec3(.76,.828,.88),.29),1);return;}
+ vec2 uv=abs(n.z)>.64?world.xy:vec2(abs(n.x)>abs(n.y)?world.y:world.x,world.z);
+ vec2 m=vec2(0);
+ if(k==0&&dial){
+   vec2 granite=uv/.39;
+   a*=.45+1.24*texture(concrete,granite).g+.55*(texture(road,granite*.66).g-.37);m=(texture(concreteN,granite).xy-.5)*.35;
+ }else if(k==2){
+   vec3 q=texture(grass,uv/7.4).rgb;
+   a*=.43+dot(q,q)*1.77;m=texture(grassN,uv/7.4).xy-.5;
+ }else if(k==3){
+   a*=.49+4.2*pow(texture(road,uv/3.8).g,2.2);m=(texture(roadN,uv/3.8).xy-.5)*.65;
+ }else if(k==4){
+   a*=.43+1.76*pow(texture(tile,uv/4.2).g,2.2);m=texture(tileN,uv/4.2).xy-.5;
+ }else if(k==8){
+   a*=.66+1.25*pow(texture(concrete,uv/5.5).g,2.2);m=(texture(concreteN,uv/5.5).xy-.5)*.25;
+ }else if(k==1){
+   m=.34*(texture(grassN,world.xy/vec2(13.,4.1)).xy-.5)+.055*(texture(roadN,world.xy/vec2(5.,2.)).xy-.5);
+ }
+ float vis=visibility(world,n);
+ n=normalize(n+(abs(n.z)>.65?vec3(m,0):abs(n.x)>abs(n.y)?vec3(0,m):vec3(m.x,0,m.y)));
+ float nd=dot(n,sun);vec3 sunCol=mix(vec3(1.32,.76,.47),vec3(1.32,1.1,.914),smoothstep(.03,.65,sun.z));
+ vec3 ambient=vec3(.322,.389,.495)*(.87+.24*n.z);
+ vec3 lin=a*(ambient+sunCol*max(nd,0.)*vis);
+ if(k==7){
+  lin=a*(ambient*.75+sunCol*(.38+.65*abs(nd))*(.065+.97*vis));
+ }else if(k==5||k==6||k==1){
+  float fres=pow(1.-abs(dot(V,n)),4.);
+  vec3 refl=reflect(-V,n);
+  vec3 envC=pow(textureLod(env,sphere(refl),k==6?4.:1.5).rgb,vec3(2.2));
+  envC=mix(vec3(.102,.137,.126),envC,smoothstep(-.1,.14,refl.z));
+  if(k==5)lin=lin*.43+envC*(.16+.49*fres)*(.38+.62*vis);
+  if(k==1)lin=lin*.74+envC*(.21+.38*fres);
+  if(k==6)lin+=envC*a*(.28+.39*fres);
+  lin+=vec3(.78,.65,.54)*vis*pow(max(0.,dot(refl,sun)),k==6?66.:332.);
+ }else if(k==10){lin+=a*.78;}
+ vec3 rgb=pow(lin/(.86+.36*lin),vec3(.4545));frag=vec4(haze(rgb,d),1.);
+}`;
+const billboard=`
+layout(location=2) in vec4 pos;
+layout(location=3) in vec2 size;
+uniform mat4 vp;uniform vec3 right,up;
+out vec2 uv;out vec3 world;
+void main(){
+ int i=gl_VertexID;
+ float x=(i==0||i==3||i==5)?0.:1.,y=(i==0||i==1||i==3)?0.:1.;
+ world=pos.xyz+right*(x-.5)*16.*size.x+vec3(0,0,5.1)*size.y+up*(y-.5)*16.*size.y;
+ gl_Position=vp*vec4(world,1.);
+ uv=vec2((pos.w+.01+.98*x)/15.,1.-y);
+}`;
+const sprites=`in vec2 uv;in vec3 world;uniform sampler2D woods;`+lighting+`
+void main(){
+ vec4 p=texture(woods,uv);
+ if(p.a<.36)discard;
+ frag=vec4(haze(p.rgb*1.05,length(eye-world)),1.);
+}`;
+function makeMatrix(r,u,f,at,w,h,ortho=false){
+ const a=new Float32Array(16);
+ let far=6500,near=.12,depth=ortho?1/3500:(far+near)/(far-near);
+ for(let i=0;i<3;i++){
+  a[i*4]=r[i]/w;a[i*4+1]=u[i]/h;a[i*4+2]=f[i]*depth;a[i*4+3]=ortho?0:f[i]
+ }
+ a[12]=-dot(at,r)/w;a[13]=-dot(at,u)/h;a[14]=-dot(at,f)*depth-(ortho?0:2*far*near/(far-near));a[15]=ortho?1:-dot(at,f);return a
+}
+function worldPass(){
+ const beauty=program(geo,surface),depth=program(geo,'void main(){}'),trees=program(billboard,sprites),treeDepth=program(billboard,'in vec2 uv;uniform sampler2D woods;void main(){if(texture(woods,uv).a<.4)discard;}');
+ let all=[],kinds=[],forest=[],nav,atlas,sky,base=[],sunMat,sunAt,sunR,litDir;
+ function buffer(data,usage=g.STATIC_DRAW){const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,data,usage);return b}
+ const treeVao=g.createVertexArray();g.bindVertexArray(treeVao);const treeBuf=buffer(1,g.DYNAMIC_DRAW);
+ for(let j=0;j<2;j++){g.enableVertexAttribArray(j+2);g.vertexAttribPointer(j+2,j?2:4,g.FLOAT,false,24,j*16);g.vertexAttribDivisor(j+2,1)}
+ g.bindVertexArray(null);
+ const res=min(g.getParameter(g.MAX_TEXTURE_SIZE),3072);
+ const shadow=makeTex(1);g.texStorage2D(g.TEXTURE_2D,1,g.DEPTH_COMPONENT24,res,res);
+ for(const [k,v] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_COMPARE_MODE,g.COMPARE_REF_TO_TEXTURE],[g.TEXTURE_COMPARE_FUNC,g.LEQUAL]])g.texParameteri(g.TEXTURE_2D,k,v);
+ const fb=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.TEXTURE_2D,shadow,0);g.drawBuffers([g.NONE]);g.readBuffer(g.NONE);
+ if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('阴影缓冲不可用');
+ g.bindFramebuffer(g.FRAMEBUFFER,null);
+ const names=['grass','concrete','road','tile','grassN','concreteN','roadN','tileN'];
+ async function load(){
+    const meta=JSON.parse(new TextDecoder().decode(await unpack('chunks.gz')));
+    const bytes=await unpack('world.gz');let offset=0;
+    const meshBuffer=buffer(bytes);
+    for(let item of meta.parts){
+        const [id,n,x,y,z,a,b,c,k]=item;
+        const vao=g.createVertexArray();g.bindVertexArray(vao);
+        g.bindBuffer(g.ARRAY_BUFFER,meshBuffer);
+        for(let i=0;i<2;i++){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,i?4:3,i?g.UNSIGNED_BYTE:g.UNSIGNED_SHORT,true,10,offset+(i?6:0))}
+        offset+=n*30;
+        const o={id,vao,n:n*3,lo:[x,y,z],s:[a,b,c],center:[x+a/2,y+b/2,z+c/2],r:.5*hypot(a,b,c)};
+        if(k>=0)kinds[k]=o;else all.push(o);
+    }
+    g.bindVertexArray(null);
+    if(offset!==bytes.length)throw Error('网格长度不符');
+    for(let k=0;k<meta.trees.length;k++)for(let a of meta.trees[k])forest.push({k,a});
+    nav=await unpack('walk.bin.gz');
+    const files=['grass','wall','road','pave','grassN','wallN','roadN','paveN'];
+    [sky,atlas,...base]=await Promise.all([imageTex(0,D['sky.jpg'],'jpeg',true),imageTex(2,D['woods.png'],'png'),...files.map((name,i)=>imageTex(i+3,D[name+'.jpg']))]);
+    for(const k in D)if(k!='stops')delete D[k];
+ }
+ function height(x,y){
+    let i=floor((x+1024)*4),j=floor((y+1024)*4);
+    if(i<0||i>8191||j<0||j>8191)return -1;
+    let p=nav[i+j*8192];return p===255?-1:p*.1
+ }
+ const spritesCPU=new Float32Array(6*21000);
+ function render(eye,az,alt,h,v,lightDir,clockMode){
+   const forward=[cos(alt)*cos(az),cos(alt)*sin(az),sin(alt)],right=[sin(az),-cos(az),0],up=cross(right,forward);
+   const fovH=hypot(h,1),fovV=hypot(v,1);
+   const shadowR=clockMode?18:eye[2]>55?min(935,eye[2]*2.4):79;
+   const vp=makeMatrix(right,up,forward,eye,h,v);
+   function visible(x,y,z,r){
+     let a=x-eye[0],b=y-eye[1],c=z-eye[2],d=a*forward[0]+b*forward[1]+c*forward[2];
+     return d>-r&&abs(a*right[0]+b*right[1])<=d*h+r*fovH&&abs(a*up[0]+b*up[1]+c*up[2])<=d*v+r*fovV;
+   }
+   function closeToLight(x,y,z,r){
+     return abs(x-sunAt[0])<sunR*1.6+r+z*1.6&&abs(y-sunAt[1])<sunR*1.6+r+z*1.6
+   }
+   function pass(shade){
+     const {p,u}=shade?depth:beauty;
+     const mat=shade?sunMat:vp;
+     g.useProgram(p);g.uniformMatrix4fv(u.vp,false,mat);
+     if(!shade){
+       bind(shadow,1);g.uniform1i(u.shadows,1);g.uniform1i(u.env,0);g.uniform3fv(u.eye,eye);g.uniform3fv(u.sun,lightDir);g.uniform1f(u.radius,sunR);
+       g.uniformMatrix4fv(u.light,false,sunMat);
+       base.forEach((t,i)=>{bind(t,i+3);g.uniform1i(u[names[i]],i+3)});
+     }
+     function object(o){
+       if(!shade)g.uniform1i(u.dial,o.id===19?1:0);
+       g.bindVertexArray(o.vao);
+       g.uniform3fv(u.lo,o.lo);g.uniform3fv(u.span,o.s);g.drawArrays(g.TRIANGLES,0,o.n)
+     }
+     g.uniform4f(u.root,0,0,0,0);g.uniform3f(u.scale,1,1,1);
+     for(const o of all){
+       if(shade?(o.id==17||!closeToLight(...o.center,o.r)):!visible(...o.center,o.r))continue;
+       object(o);
+     }
+     let count=0,near=[];
+     for(const {k,a} of forest){
+        const x=a[0],y=a[1],z=a[2]+a[6]*5.1,r=8*a[6];
+        if(shade?!closeToLight(x,y,z,r):!visible(x,y,z,r))continue;
+        const d=(eye[0]-x)**2+(eye[1]-y)**2+(eye[2]-z)**2;
+        if(d<31*31)near.push({a,k,d});else sprite(a,k);
+     }
+     function sprite(a,k){
+        let i=count++*6;
+        spritesCPU[i++]=a[0];spritesCPU[i++]=a[1];spritesCPU[i++]=a[2];spritesCPU[i++]=k;
+        spritesCPU[i++]=(a[4]+a[5])*.5;spritesCPU[i]=a[6];
+     }
+     near.sort((a,b)=>a.d-b.d);
+     for(let i=0;i<near.length;i++){
+        let {k,a}=near[i];
+        if(i>=16){sprite(a,k);continue;}
+        g.uniform4f(u.root,a[0],a[1],a[2],a[3]);g.uniform3f(u.scale,a[4],a[5],a[6]);object(kinds[k])
+     }
+     if(count){
+       const {p,u}=shade?treeDepth:trees;
+       g.useProgram(p);g.uniformMatrix4fv(u.vp,false,mat);
+       g.uniform3fv(u.right,shade?norm([lightDir[1],-lightDir[0],0]):right);
+       g.uniform3fv(u.up,shade?[0,0,1]:norm([up[0]*abs(sin(alt)),up[1]*abs(sin(alt)),max(.16,up[2])]));
+       if(!shade)g.uniform3fv(u.eye,eye);
+       bind(atlas,2);g.uniform1i(u.woods,2);
+       g.bindVertexArray(treeVao);g.bindBuffer(g.ARRAY_BUFFER,treeBuf);
+       g.bufferData(g.ARRAY_BUFFER,spritesCPU.subarray(0,count*6),g.DYNAMIC_DRAW);
+       g.drawArraysInstanced(g.TRIANGLES,0,6,count);
+     }
+   }
+   g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);
+   if(!sunAt||abs(sunR-shadowR)>2||hypot(...sunAt.map((x,i)=>x-eye[i]))>shadowR*.24||dot(lightDir,litDir)<.999999){
+     litDir=lightDir;sunAt=eye.slice();sunR=shadowR;
+     let side=norm([-lightDir[1],lightDir[0],0]),tip=cross(lightDir,side);
+     sunMat=makeMatrix(side,tip,lightDir.map(x=>-x),sunAt,sunR,sunR,true);
+     g.bindFramebuffer(g.FRAMEBUFFER,fb);g.viewport(0,0,res,res);g.clear(g.DEPTH_BUFFER_BIT);
+     pass(true);g.bindFramebuffer(g.FRAMEBUFFER,null);
+   }
+   g.viewport(0,0,cvs.width,cvs.height);g.clear(g.DEPTH_BUFFER_BIT);
+   background(sky,az,alt,h,v);
+   g.enable(g.DEPTH_TEST);
+   pass(false);
+   g.bindVertexArray(null)
+ }
+ return {load,render,height}
+}
+
+const modes=['pano','walk','fly'],spots=D.stops, keys=new Set();
+const pointNames=['LIBRARY','SUNDIAL','JINJIANG HALL','EAST GATE','JIAXI AVENUE','SIQIN LAKE','RESIDENCE 64','ZIJIN COLLEGE','CHEMISTRY','COMPUTING','SHAOWU HALL','LECTURE HALLS','SOUTH DINING','NORTH DINING','TAOLI GARDEN','CIVIL ENGINEERING','ZIJING GARDEN','ELECTRICAL ENGINEERING','MECHANICAL ENGINEERING'];
+let at=0,mode=0,az=0,alt=0,eye=[0,0,0],baseAz=0,fov=82,world=null,prep=null,token=0,picture=null;
+let oldT=0,frame=0,stopTimer=0,toastTimer=0,move=0,flyDown=0,drag=null,pad=null,stick=[0,0],zAim=2,hideTimer;
+const coarse=matchMedia('(pointer:coarse)').matches;
+const dialXY=[spots[1].loc[0]+6*cos(spots[1].az),spots[1].loc[1]+6*sin(spots[1].az)];
+const isDial=()=>mode!==0&&eye[2]<20&&hypot(eye[0]-dialXY[0],eye[1]-dialXY[1])<(at===1?21:11);
+function toast(t){clearTimeout(toastTimer);$('#toast').textContent=t;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,2300)}
+function syncMenu(){
+ document.body.classList.toggle('move',mode>0);
+ for(let [i,n] of modes.entries())$('#'+n).setAttribute('aria-pressed',i===mode);
+ for(let [i,b] of Array.from($('#places').children).entries())b.setAttribute('aria-pressed',i===at);
+ $('#kicker').textContent=String(at+1).padStart(2,'0')+'   /   '+pointNames[at];
+ $('#title').textContent=spots[at].title;
+ $('#hint').textContent=mode?(coarse?'左侧摇杆移动　·　拖动画面环顾':(mode===1?'W A S D 行走　·　拖动环顾　·　Shift 快走　·　R 归位':'W A S D 移动　·　Q E 升降　·　Shift 加速　·　R 归位')):(coarse?'拖动环顾四周　·　轻触地点切换全景':'拖动环顾　·　滚轮变焦　·　按 W 开始步行');
+ if(!mode&&at===1)$('#hint').textContent='切换到飞行，可俯看晷面并调节时间';
+ $('#clock').hidden=!isDial();
+ for(const b of document.querySelectorAll('#atlasList button'))b.setAttribute('aria-pressed',+b.dataset.n===at);
+ $('#places').children[at].scrollIntoView({block:'nearest',inline:'center'});
+}
+function draw(){
+ let w=cvs.clientWidth,h=cvs.clientHeight;
+ const r=min(4608/max(w,h),max(1,devicePixelRatio),mode&&move?1900/max(w,h):2);
+ if(cvs.width!==Math.round(w*r)||cvs.height!==Math.round(h*r)){cvs.width=Math.round(w*r);cvs.height=Math.round(h*r)}
+ let x=tan(fov*.5*rad),y=x*h/w;
+ if(h>w){y=x*1.16;x=y*w/h}
+ g.viewport(0,0,cvs.width,cvs.height);
+ if(!mode){if(picture)background(picture,az-baseAz,alt,x,y)}
+ else{
+    let dial=isDial(),hr=Number($('#time').value),a=(hr-12)*PI/12,L=26.061*rad;
+    let dir=dial?[-sin(a),-sin(L)*cos(a),cos(L)*cos(a)]:norm([.823,-.568,1.112]);
+    $('#clock').hidden=!dial;
+    world.render(eye,az,alt,x,y,dir,dial);
+ }
+ $('#north').setAttribute('transform','rotate('+(az/rad-90)+')');
+}
+function schedule(moving=false){
+ if(moving){
+    move=1;clearTimeout(stopTimer);
+    stopTimer=setTimeout(()=>{move=0;if(!frame)frame=requestAnimationFrame(tick)},155);
+ }
+ if(!frame)frame=requestAnimationFrame(tick);
+}
+function keyHeld(...codes){return codes.some(k=>keys.has(k))?1:0}
+function step(dx,dy){
+ const z=world.height(eye[0]+dx,eye[1]+dy);
+ if(z<0||abs(z+1.68-zAim)>.401)return false;
+ zAim=z+1.68;eye[0]+=dx;eye[1]+=dy;return true
+}
+function tick(t){
+ frame=0;
+ let dt=oldT?min(.073,max(.004,(t-oldT)/1000)):.016;oldT=t;
+ let more=false;
+ const a=keyHeld('KeyW','ArrowUp')-keyHeld('KeyS','ArrowDown')-stick[1],b=keyHeld('KeyD','ArrowRight')-keyHeld('KeyA','ArrowLeft')+stick[0],c=mode===2?(keyHeld('KeyE','PageUp')-keyHeld('KeyQ','PageDown')):0;
+ if(mode&&(a||b||c)){
+   let v=dt*(mode===2?(keyHeld('ShiftLeft','ShiftRight')?66:16):(keyHeld('ShiftLeft','ShiftRight')?6.5:2.35))/max(1,hypot(a,b,c));
+   let d=a*(mode===2?cos(alt):1),dx=v*(cos(az)*d+sin(az)*b),dy=v*(sin(az)*d-cos(az)*b);
+   if(mode===2){
+     eye[0]=clamp(eye[0]+dx,-1010,1010);eye[1]=clamp(eye[1]+dy,-1010,1010);
+     eye[2]=clamp(eye[2]+v*(c+a*sin(alt)),1.3,650);
+   }else{
+     let n=max(1,Math.ceil(hypot(dx,dy)/.105));
+     for(let i=0;i<n;i++)if(!step(dx/n,dy/n)){step(dx/n,0);step(0,dy/n)}
+   }
+   more=true;
+ }
+ if(mode===1&&abs(zAim-eye[2])>.001){eye[2]+=(zAim-eye[2])*(1-Math.exp(-14*dt));more=true}
+ if(more)schedule(true);
+ draw();
+}
+function clearMovement(){keys.clear();stick=[0,0];$('#stick span').style.transform='';pad=null}
+function initPose(i){
+ let s=spots[i];at=i;az=baseAz=s.az;alt=s.alt;fov=s.fov;eye=s.loc.slice();zAim=eye[2];
+ if(mode===1){
+   let z=world.height(...eye);if(z<0)throw Error('站点不可达');
+   zAim=eye[2]=z+1.68;
+ }
+ if(mode===2){
+   let dis=[87,0,121,9,95,97,69,13,4,2,16,57,5,2,7,5,2,7,5][i];
+   eye[0]-=cos(az)*dis;eye[1]-=sin(az)*dis;
+   eye[2]=[43,9.7,49,9,38,48,46,17,12,13,36,39,22,21,18,13,9,14,11][i];
+   alt=[-.228,-1.005,-.007,-.18,-.204,-.2,-.27,-.167,-.105,-.075,-.16,-.205,-.145,-.176,-.23,-.12,-.13,-.074,-.105][i];fov=[71,83,67,94,72,69,73,88,85,94,88,95,105,106,91,91,94,90,95][i]
+ }
+}
+async function visit(i,wanted=mode,keep=false){
+ let k=++token,s=spots[i];clearMovement();
+ try{
+  if(wanted&&!world){
+    $('#loading').textContent='正在载入步道与建筑…';$('#load').hidden=false;
+    if(!prep)prep=(async()=>{Object.assign(D,await grab("terrain"));const env=worldPass();await env.load();return env})();
+    world=await prep;if(k!==token)return;
+  }
+  if(!wanted){
+    let tex=await imageTex(0,await grab(s.pano),'jpeg',true);
+    if(k!==token){g.deleteTexture(tex);return}
+    if(picture)g.deleteTexture(picture);picture=tex;
+  }
+  if(k!==token)return;
+  const from=mode;mode=wanted;
+  if(keep&&from===0&&mode===1){
+    zAim=eye[2]=max(0,world.height(...eye))+1.68
+  }else if(keep&&from===2&&mode===1&&world.height(...eye)>=0){
+    zAim=eye[2]=world.height(...eye)+1.68;alt=clamp(alt,-.4,.5);
+  }else{
+    if(keep&&from===2&&mode===1)toast('脚下没有步道，已回到当前站点');
+    initPose(i);
+  }
+  syncMenu();draw();if(parent!==window)parent.postMessage({type:"walk-ready",stop:s.id},"*");$('#load').hidden=true;
+ }catch(e){
+  if(!picture)fatal(e);else{$('#load').hidden=true;toast('三维数据载入异常，可继续浏览全景');console.error(e)}
+ }
+}
+for(let [i,s] of spots.entries()){
+ let el=document.createElement('button');el.textContent=s.title;el.onclick=()=>visit(i);$('#places').appendChild(el)
+}
+for(const [label,ids] of [['校园与湖畔',[3,4,1,0,5,2,6]],['学院与教学楼',[8,15,10,9,17,18,7,11]],['餐厅与生活区',[12,16,13,14]]]){
+ let h=document.createElement('h3');h.textContent=label;
+ let section=document.createElement('section');$('#atlasList').append(h,section);
+ for(const n of ids){
+  if(!spots[n])continue;
+  const el=document.createElement('button'),num=document.createElement('span');num.textContent=String(n+1).padStart(2,'0');el.append(num,spots[n].title);el.dataset.n=n;
+  el.onclick=()=>{$('#atlas').close();visit(n)};section.appendChild(el);
+ }
+}
+$('#directory').onclick=()=>{clearMovement();$('#atlas').showModal()};
+$('#back').onclick=()=>$('#atlas').close();
+$('#prev').onclick=()=>visit((at+spots.length-1)%spots.length);
+$('#next').onclick=()=>visit((at+1)%spots.length);
+$('#places').onwheel=e=>{if(abs(e.deltaY)>abs(e.deltaX)){e.preventDefault();$('#places').scrollLeft+=e.deltaY}};
+modes.forEach((n,i)=>$('#'+n).onclick=()=>visit(at,i,i===1&&mode!==1));
+function hide(){const hidden=document.body.classList.toggle('clean');$('#peek').hidden=!hidden}
+$('#hide').onclick=$('#peek').onclick=hide;
+$('#help').onclick=()=>{clearMovement();$('#guide').showModal()};
+$('#close').onclick=()=>$('#guide').close();
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('当前窗口无法全屏，请按 F11')}};
+$('#time').oninput=e=>{
+ let m=Math.round(+e.target.value*60);$('#hour').textContent=String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');schedule(true);
+};
+
+cvs.onpointerdown=e=>{if(e.button!==0||drag)return;cvs.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};document.activeElement.blur()};
+cvs.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ let k=fov*rad/(min(cvs.clientWidth,cvs.clientHeight*1.72));
+ az+=(e.clientX-drag.x)*k;alt=clamp(alt+(e.clientY-drag.y)*k,-1.52,1.52);
+ drag.x=e.clientX;drag.y=e.clientY;schedule(true)
+};
+cvs.onlostpointercapture=cvs.onpointercancel=()=>drag=null;
+cvs.onwheel=e=>{e.preventDefault();fov=clamp(fov*Math.exp(clamp(e.deltaY,-250,250)*.001),26,108);schedule(true)};
+function joystick(e){
+ if(e.pointerId!==pad)return;
+ let r=$('#stick').getBoundingClientRect(),x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2;
+ let scale=max(34,hypot(x,y));stick=[x/scale,y/scale];
+ $('#stick span').style.transform='translate('+stick[0]*34+'px,'+stick[1]*34+'px)';schedule(true)
+}
+$('#stick').onpointerdown=e=>{pad=e.pointerId;$('#stick').setPointerCapture(pad);joystick(e)};
+$('#stick').onpointermove=joystick;$('#stick').onlostpointercapture=clearMovement;
+const arrows=['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'],drive=['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE',...arrows,'PageUp','PageDown','ShiftLeft','ShiftRight'];
+window.onkeydown=e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||$('#guide').open||$('#atlas').open)return;
+ if(e.target===$('#time')&&[...arrows,'PageUp','PageDown','Home','End'].includes(e.code))return;
+ let code=e.code;
+ if(!e.repeat&&/^Digit[1-9]$/.test(code)){visit(Number(code.slice(-1))-1);return}
+ if(!e.repeat&&code==='KeyR'){visit(at);return}
+ if(!e.repeat&&code==='KeyH'){hide();return}
+ if(code==='Escape'&&document.body.classList.contains('clean'))hide();
+ if(!drive.includes(code))return;e.preventDefault();
+ if(!mode&&(arrows.includes(code)||['KeyA','KeyD','KeyW','KeyS'].includes(code))&&!e.repeat)visit(at,1,true);
+ if(mode||$('#load').hidden===false)keys.add(code);schedule(true);
+};
+window.onkeyup=e=>keys.delete(e.code);window.onblur=clearMovement;
+window.onresize=()=>schedule();
+cvs.addEventListener('webglcontextlost',e=>{e.preventDefault();fatal(Error('图形内存不足，请刷新页面后使用全景模式。'))});
+window.addEventListener('message',e=>{if(e.source!==parent)return;if(e.data?.type==='walk-go'){const i=spots.findIndex(s=>s.id===e.data.id);if(i>=0)visit(i,0)}});function visitLink(){
+ const i=spots.findIndex(s=>s.id===location.hash.slice(1));
+ visit(i<0?3:i,0);
+}
+window.addEventListener('hashchange',visitLink);
+visitLink();
+
+})();</script></body></html>

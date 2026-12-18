@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="从东门出发，飞越图书馆与日晷，环游福州大学旗山校区。17 个章节、19 处全景，可自由探索。非官方三维作品。">
+<meta property="og:title" content="云游福大 · 福州大学旗山校区">
+<meta property="og:type" content="website">
+<meta property="og:description" content="从东门起飞，到图书馆看日晷。一起云游旗山校区。">
+<meta property="og:image" content="assets/campus.jpg">
+<title>本地 V8.1 · 云游福大 · 福州大学旗山校区</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/flight-data.js"></script>
+<script defer src="assets/film-data.js"></script>
+<script defer src="atlas.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-mode="flight">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-fly" viewBox="0 0 24 24"><path d="m21 3-6.9 18-3.6-7.6L3 10zM10.5 13.4 21 3"/></symbol>
+ <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+ <symbol id="i-walk" viewBox="0 0 24 24"><path d="M3 5v14l6-2 6 2 6-2V3l-6 2-6-2zM9 3v14M15 5v14"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2.5-2.5 2-2.5 4.5M12 17v-.3"/></symbol>
+ <symbol id="i-max" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="i-min" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8.5 12 19 19Z" fill="currentColor"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10.5 7L5 19Z" fill="currentColor"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L20 12Z" fill="currentColor"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="4"/></symbol>
+ <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 11V9a3.5 3.5 0 0 1 3.5-3.5H20L17 2m3 3.5-3 3M20 13v2a3.5 3.5 0 0 1-3.5 3.5H4L7 22m-3-3.5 3-3"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+ <symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8a5.6 5.6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="i-quiet" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 9.5l5 5m0-5-5 5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.7 10c0 5.5-7.7 12-7.7 12S4.3 15.5 4.3 10a7.7 7.7 0 1 1 15.4 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+</svg>
+<header><div class="wrap mast">
+ <a class="brand" href="#flight" aria-label="云游福大首页"><img src="assets/mark.svg" alt=""><span><strong>福州大学<span>旗山校区</span></strong><small>QISHAN &nbsp; / &nbsp; V8.1 本地版</small></span></a>
+ <nav aria-label="游览模式">
+  <a href="#flight" aria-current="page"><svg><use href="#i-fly"/></svg>环校飞行</a>
+  <a href="#film"><svg><use href="#i-video"/></svg>高清短片</a>
+  <a href="#walk"><svg><use href="#i-walk"/></svg>自由漫游</a>
+ </nav>
+ <div class="tools"><button id="share" hidden aria-label="分享云游链接" title="分享云游链接"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg></button><button id="guide" title="使用指南"><svg><use href="#i-help"/></svg><span>使用指南</span></button><button id="screen" aria-label="网页全屏" title="网页全屏"><svg><use href="#i-max"/></svg></button></div>
+</div></header>
+<main class="wrap">
+ <div id="tour">
+  <section class="player" aria-label="云游画面">
+   <div class="stage" id="stage">
+    <iframe id="flight" tabindex="-1" title="实时三维环校飞行"></iframe>
+    <video id="film" src="assets/qishan.mp4" playsinline muted preload="none" poster="assets/library.jpg" hidden></video>
+    <div id="wait"><div class="load-text"><b></b><span>正在载入三维校园…</span></div></div>
+    <div class="overlay" id="overlay">
+     <button id="view" title="画面全屏 (F)" aria-label="画面全屏"><svg><use href="#i-max"/></svg></button>
+     <button id="largePlay" title="继续播放" aria-label="继续播放" hidden><svg><use href="#i-play"/></svg></button>
+     <div id="vidbar"><button class="play" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
+     <span class="times"><span id="now">00:00</span> <span class="sep">/</span> <span id="total">02:48</span></span>
+     <div class="slider"><div id="ticks"></div><input id="seek" type="range" min="0" max="168" step="0.01" value="0" aria-label="播放进度"><output id="hover" hidden></output></div>
+     <button id="sound" title="开启配乐" aria-label="开启配乐"><svg><use href="#i-quiet"/></svg></button>
+     <button id="fullStage" title="画面全屏 (F)" aria-label="画面全屏"><svg><use href="#i-max"/></svg></button></div>
+    </div>
+   </div>
+   <div class="bar">
+    <div class="place"><div id="counter"></div><h1 id="current">东门</h1></div>
+    <div class="transport">
+     <button id="prev" title="上一站 (←)" aria-label="上一站"><svg><use href="#i-prev"/></svg></button>
+     <button class="play" id="mainPlay" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
+     <button id="next" title="下一站 (→)" aria-label="下一站"><svg><use href="#i-next"/></svg></button>
+    </div>
+    <div class="options">
+     <label class="speed"><select id="rate" aria-label="播放速度"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select><svg><use href="#i-right"/></svg></label>
+     <button id="repeat" aria-pressed="true" title="循环播放"><svg><use href="#i-loop"/></svg><span>循环</span></button>
+    </div>
+   </div>
+  </section>
+  <section class="geo" aria-label="校园航线">
+   <div id="map">
+    <div id="plane">
+     <img draggable="false" src="assets/map.svg" alt="旗山校区地图">
+     <svg id="route" viewBox="-1100 -1100 2200 2200" fill="none"><path id="shadow"/><path id="base"/><path id="done"/><g id="waypoints"></g></svg>
+    </div>
+    <div id="pins"></div>
+    <div id="marker"><svg viewBox="0 0 44 44"><path d="M22 4 35 37l-13-6-13 6Z" stroke="white" fill="#123f3b" stroke-width="2.4"/><path d="m22 12 7.2 19-7.2-3.1Z" opacity=".42" fill="#8edccc"/></svg></div>
+    <div class="compass"><b>N</b><svg viewBox="0 0 20 21"><path fill="#113e39" d="M10 0v15L1 20z"/><path fill="#739087" d="M10 0v15l9 5z"/></svg></div>
+    <div class="maptools">
+     <button id="expand" aria-label="展开地图" title="展开地图"><svg><use href="#i-max"/></svg></button>
+     <div><button id="plus" title="放大地图" aria-label="放大地图"><svg><use href="#i-plus"/></svg></button>
+     <button id="minus" title="缩小地图" aria-label="缩小地图"><svg><use href="#i-minus"/></svg></button></div>
+     <button id="locate" title="跟随当前位置" aria-label="跟随当前位置" aria-pressed="false"><svg><use href="#i-target"/></svg></button>
+    </div>
+    <div class="scale"><div id="ruler"></div></div>
+    <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+   </div>
+   <div class="stats">
+    <div><span>已飞行</span><p><b id="km">0.00</b> km</p></div>
+    <div><span>模型高度</span><p><b id="alt">0.0</b> m</p></div>
+    <div><span>镜头朝向</span><p><b id="direction"></b> <small id="degree"></small></p></div>
+   </div>
+  </section>
+  <section class="chapters" aria-labelledby="chapterTitle">
+   <div class="sectionHead"><h2 id="chapterTitle">沿途章节</h2><span id="summary"></span>
+    <button id="all" title="展开所有章节" aria-pressed="false"><svg><use href="#i-grid"/></svg><span>全部</span></button>
+    <div class="scrollers"><button id="back" aria-label="向前浏览章节"><svg><use href="#i-left"/></svg></button><button id="forward" aria-label="向后浏览章节"><svg><use href="#i-right"/></svg></button></div>
+   </div>
+   <div id="rail"></div>
+  </section>
+ </div>
+ <div id="roadlinks" aria-label="路网实景定位"><b>V8.1 路网</b><button disabled aria-pressed="false">西一门广场</button><button disabled aria-pressed="false">下穿地道</button><button disabled aria-pressed="false">生活区南路口</button><button disabled aria-pressed="false">邵武楼东侧</button><button disabled aria-pressed="false">64 号楼南侧</button><button disabled aria-pressed="false">图书馆双桥</button><button disabled aria-pressed="false">东门北步道</button><button disabled aria-pressed="false">晋江楼南广场</button><button disabled aria-pressed="false">晋江楼北路</button><button disabled aria-pressed="false">晋江楼东廊</button><button disabled aria-pressed="false">东门片区俯瞰</button><button disabled aria-pressed="false">东门南步道</button></div><section id="free" hidden><iframe title="校园全景、步行与飞行" allowfullscreen id="walker"></iframe></section>
+
+ <div id="toast" role="status" hidden></div>
+<footer>本地 V8.1 · 非官方校园三维作品 <span>·</span> 实时模型已更新，静态全景及短片为旧版 <span>·</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></footer></main>
+<dialog id="help">
+ <form method="dialog"><button title="关闭" aria-label="关闭"><svg><use href="#i-close"/></svg></button></form>
+ <h2>游览指南</h2>
+ <dl>
+  <dt>环校飞行</dt><dd>从东门出发，沿连续航线自动飞行。点击地图地标或下方章节可以跳站。滚轮缩放地图，拖动平移，点定位键跟随或恢复全图。</dd>
+  <dt>高清短片</dt><dd>原版 40 秒竖屏成片，共 17 个镜头。地图按镜头切换，累计距离只计算镜头内的移动。初始静音，点扬声器可开启配乐。</dd>
+  <dt>自由漫游</dt><dd>点击 V8.1 路网按钮可直达新路段，拖动旧版全景可环顾，进入步行或飞行后用 WASD 移动，按 E 上升、Q 下降。手机使用摇杆。实时画面需要支持 WebGL 2 的浏览器。</dd>
+ </dl>
+ <p class="keys"><kbd>空格</kbd> 播放或暂停　<kbd>←</kbd> <kbd>→</kbd> 切换章节　<kbd>F</kbd> 画面全屏</p>
+ <div class="source">非官方三维作品。环校飞行、步行和自由飞行采用 V8.1 路网。全景照片、章节缩略图和高清短片保留旧版。部分建筑、景观和高度为近似还原。位置和里程以模型为准。<br>底图 © OpenStreetMap contributors · ODbL　纹理 Poly Haven</div>
+</dialog>
+</body></html>

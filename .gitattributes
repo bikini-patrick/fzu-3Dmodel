@@ -1,0 +1,11 @@
+# Keep the source snapshot byte-identical on all platforms, including Windows.
+* -text
+*.blend binary
+*.gz binary
+*.jpg binary
+*.png binary
+*.bin binary
+*.mp3 binary
+*.mp4 binary
+*.hdr binary
+licenses/fonts/*-OFL.txt -text
